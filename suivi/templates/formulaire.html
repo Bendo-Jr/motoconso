@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ titre }}</h1>
+<form class="carte" method="post">
+  {% csrf_token %}{{ form.as_p }}
+  <button class="bouton">{{ bouton }}</button>
+</form>
+<datalist id="marques"></datalist>
+<datalist id="modeles"></datalist>
+<script>
+const motos = {
+  Honda: ["CG 125", "CB 125", "Wave 110", "XR 150", "Ace 125"],
+  Yamaha: ["YBR 125", "Crux", "DT 125", "Mio"],
+  Suzuki: ["GN 125", "AX 100", "GS 150"],
+  TVS: ["Apache 160", "HLX 125", "Star"],
+  Bajaj: ["Boxer 100", "Boxer 150", "Pulsar 150"],
+  Haojue: ["HJ 125"], Kymco: ["Agility 125"], SYM: ["Jet 4"],
+  Lifan: ["LF 125"], Kawasaki: ["KLX 150"]
+};
+const marque = document.getElementById("id_marque");
+function remplir(id, liste) {
+  document.getElementById(id).replaceChildren(...liste.map(v => new Option(v, v)));
+}
+function modeles() { remplir("modeles", motos[marque.value] || []); }
+if (marque) {
+  remplir("marques", Object.keys(motos));
+  marque.addEventListener("input", modeles);
+  modeles();
+}
+</script>
+{% endblock %}

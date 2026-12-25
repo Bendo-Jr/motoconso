@@ -1,0 +1,25 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotoConso</title>
+<link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+<body>
+<header>
+  <a class="logo" href="{% url 'accueil' %}">🏍️ MotoConso</a>
+  {% if user.is_authenticated %}
+  <nav>
+    <a href="{% url 'accueil' %}" {% if request.path == "/" %}class="actif"{% endif %}>🏠 {{ t.accueil }}</a>
+    <a href="{% url 'pleins' %}" {% if request.path == "/pleins/" %}class="actif"{% endif %}>⛽ {{ t.pleins }}</a>
+    <a href="{% url 'moto' %}" {% if request.path == "/moto/" %}class="actif"{% endif %}>➕ {{ t.moto }}</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>🚪 {{ t.quitter }}</button></form>
+  </nav>
+  {% endif %}
+  <nav><a href="{% url 'langue' 'fr' %}" {% if lang == "fr" %}class="actif"{% endif %}>FR</a>
+  <a href="{% url 'langue' 'mg' %}" {% if lang == "mg" %}class="actif"{% endif %}>MG</a></nav>
+</header>
+<main>{% block contenu %}{% endblock %}</main>
+</body>
+</html>

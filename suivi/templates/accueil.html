@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block contenu %}
+<section class="total">
+  <p>{{ t.mois }}</p>
+  <strong>{{ mois.cout|default:0|floatformat:"0g" }} Ar</strong>
+  <p>{{ mois.litres|default:0|floatformat:1 }} {{ t.litres }} · {{ mois.km|default:0|floatformat:0 }} km</p>
+</section>
+<a class="bouton" href="{% url 'trajet' %}">{{ t.trajet }}</a>
+<h2>{{ t.six }}</h2>
+<div class="carte">{% for b in graphe %}
+<div>{{ b.nom }} : <b>{{ b.cout|floatformat:"0g" }} Ar</b>
+<div style="height:10px;width:{{ b.pct }}%;background:#ffc21c;border-radius:5px"></div></div>
+{% endfor %}</div>
+
+<h2>{{ t.motos }}</h2>
+<ul>{% for m in motos %}<li><span>{{ m }}</span><span>{{ m.consommation|floatformat:2 }} L/100 km<br><a href="{% url "modifier_moto" m.pk %}">{{ t.modifier }}</a> · <a href="{% url "supprimer_moto" m.pk %}">{{ t.supprimer }}</a></span></li>
+{% empty %}<li><a href="{% url 'moto' %}">{{ t.premiere }}</a></li>{% endfor %}</ul>
+<h2>{{ t.derniers }}</h2>
+<ul>{% for t in trajets %}
+<li>
+  <span><b>{{ t.moto }}</b><br><small>{{ t.date|date:"d/m/Y" }}, {{ t.distance|floatformat:0 }} km, {{ t.litres|floatformat:2 }} L</small></span>
+  <span>{{ t.cout|floatformat:"0g" }} Ar
+    <form method="post" action="{% url 'supprimer' t.pk %}">{% csrf_token %}<button class="lien">{{ t.supprimer }}</button></form></span>
+</li>
+{% empty %}<li>{{ t.aucun }}</li>{% endfor %}</ul>
+{% endblock %}

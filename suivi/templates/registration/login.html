@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{{ t.titre }}</h1>
+<form class="carte" method="post">{% csrf_token %}
+  {% if form.errors %}<p>{{ t.erreur }}</p>{% endif %}
+  <p><label for="id_username">{{ t.nom }}</label>{{ form.username }}</p>
+  <p><label for="id_password">{{ t.mdp }}</label>{{ form.password }}</p>
+  <button class="bouton">{{ t.entrer }}</button>
+</form>
+<p>{{ t.sans }} <a href="{% url 'inscription' %}">{{ t.creer }}</a></p>
+{% endblock %}

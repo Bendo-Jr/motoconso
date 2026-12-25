@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Mes pleins</h1>
+<p>Faites toujours le plein complet et notez chaque plein.</p>
+<form class="carte" method="post">{% csrf_token %}{{ form.as_p }}
+<button class="bouton">Enregistrer le plein</button></form>
+{% for b in bilan %}
+<h2>{{ b.moto }}</h2>
+<p>{% if b.conso %}Consommation réelle : <b>{{ b.conso|floatformat:2 }} L/100 km</b>{% else %}Il faut au moins 2 pleins.{% endif %}</p>
+<ul>{% for p in b.pleins %}
+<li><span>{{ p.date|date:"d/m/Y" }} : {{ p.kilometrage }} km, {{ p.litres|floatformat:2 }} L</span>
+<form method="post" action="{% url 'supprimer_plein' p.pk %}">{% csrf_token %}<button class="lien">Supprimer</button></form></li>
+{% endfor %}</ul>
+{% endfor %}
+{% endblock %}

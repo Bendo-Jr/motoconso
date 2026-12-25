@@ -1,0 +1,6 @@
+TEXTES = {'accueil': ('Accueil', 'Fandraisana'), 'pleins': ('Pleins', 'Famenoana'), 'moto': ('Moto', 'Moto'), 'quitter': ('Quitter', 'Hivoaka'), 'titre': ('Suivez le carburant de votre moto', "Araho ny lasantsy lanin'ny motonao"), 'nom': ("Nom d'utilisateur", 'Anarana'), 'mdp': ('Mot de passe', 'Teny miafina'), 'entrer': ('Se connecter', 'Hiditra'), 'sans': ('Pas encore de compte ?', 'Mbola tsy manana kaonty?'), 'creer': ('Créer un compte', 'Hamorona kaonty'), 'erreur': ('Nom ou mot de passe incorrect.', 'Diso ny anarana na ny teny miafina.'), 'mois': ('Carburant ce mois-ci', "Lasantsy tamin'ity volana ity"), 'litres': ('litres', 'litatra'), 'trajet': ('Ajouter un trajet', 'Hampiditra dia'), 'six': ('Dépenses sur 6 mois', "Lany tao anatin'ny 6 volana"), 'motos': ('Mes motos', 'Ny motoko'), 'modifier': ('Modifier', 'Hanova'), 'supprimer': ('Supprimer', 'Fafao'), 'premiere': ('Ajoutez votre première moto', 'Ampidiro ny motonao voalohany'), 'derniers': ('Derniers trajets', 'Dia farany'), 'aucun': ('Aucun trajet pour le moment.', 'Mbola tsy misy dia.')}
+
+
+def textes(request):
+    i = 1 if request.COOKIES.get("lang") == "mg" else 0
+    return {"t": {cle: v[i] for cle, v in TEXTES.items()}, "lang": "mg" if i else "fr"}
